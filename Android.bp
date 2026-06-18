@@ -39,6 +39,7 @@ cc_defaults {
         "-D_LIBCPP_FALLTHROUGH()=[[fallthrough]]",
 
         "-Wno-shift-overflow",
+        "-DGETSUBOPT_IGNORE_COMMA_IN_BRACKET",
     ],
 
     visibility: [
