@@ -2,6 +2,7 @@
 #define _V4L2_CTL_H
 
 #include <cstdint>
+#include <cstdlib>
 #include <linux/videodev2.h>
 #include <linux/v4l2-subdev.h>
 #include <v4l-getsubopt.h>
