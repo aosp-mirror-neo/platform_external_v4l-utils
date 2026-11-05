@@ -511,6 +511,8 @@ static void log_event(struct cec_event &ev, bool show, bool pin_logging = false)
 {
 	bool is_high = ev.event == CEC_EVENT_PIN_CEC_HIGH;
 	bool is_initial = ev.flags & CEC_EVENT_FL_INITIAL_STATE;
+	const char *edid = (ev.flags & CEC_EVENT_FL_STATE_HPD_PRESENT) ?
+		", HPD: Present" : "";
 	__u16 pa;
 
 	if (ev.event != CEC_EVENT_PIN_CEC_LOW && ev.event != CEC_EVENT_PIN_CEC_HIGH &&
@@ -535,13 +537,15 @@ static void log_event(struct cec_event &ev, bool show, bool pin_logging = false)
 	case CEC_EVENT_STATE_CHANGE:
 		pa = ev.state_change.phys_addr;
 		if (show && pin_logging)
-			printf("Event: State Change: PA: %x.%x.%x.%x, LA mask: 0x%04x\n",
-			       cec_phys_addr_exp(pa), ev.state_change.log_addr_mask);
+			printf("Event: State Change: PA: %x.%x.%x.%x, LA mask: 0x%04x%s\n",
+			       cec_phys_addr_exp(pa), ev.state_change.log_addr_mask,
+			       edid);
 		else if (show)
-			printf("Event: State Change: PA: %x.%x.%x.%x, LA mask: 0x%04x, Conn Info: %s\n",
+			printf("Event: State Change: PA: %x.%x.%x.%x, LA mask: 0x%04x, Conn Info: %s%s\n",
 			       cec_phys_addr_exp(pa),
 			       ev.state_change.log_addr_mask,
-			       ev.state_change.have_conn_info ? "yes" : "no");
+			       ev.state_change.have_conn_info ? "yes" : "no",
+			       edid);
 		break;
 	case CEC_EVENT_LOST_MSGS:
 		if (show)

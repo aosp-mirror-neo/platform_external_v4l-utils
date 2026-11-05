@@ -66,6 +66,8 @@ static std::string caps2s(unsigned caps)
 		s += "\t\tConnector Info\n";
 	if (caps & CEC_CAP_REPLY_VENDOR_ID)
 		s += "\t\tReply Vendor ID\n";
+	if (caps & CEC_CAP_HAS_HPD_PRESENT)
+		s += "\t\tHas HPD Present\n";
 	return s;
 }
 
@@ -85,6 +87,8 @@ static std::string laflags2s(unsigned flags)
 		s += "CDC-Only, ";
 	if (flags & CEC_LOG_ADDRS_FL_CONFIG_FAILED)
 		s += "Config-Failed, ";
+	if (flags & CEC_LOG_ADDRS_FL_HPD_PRESENT)
+		s += "HPD-Present, ";
 	if (s.length() > 2)
 		s.erase(s.length() - 2, 2);
 	return s + ")";

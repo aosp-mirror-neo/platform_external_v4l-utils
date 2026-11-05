@@ -74,7 +74,8 @@ static int testDQEvent(struct node *node)
 	memset(&ev, 0xff, sizeof(ev));
 	fail_on_test(doioctl(node, CEC_DQEVENT, &ev));
 	fail_on_test(!(ev.flags & CEC_EVENT_FL_INITIAL_STATE));
-	fail_on_test(ev.flags & ~CEC_EVENT_FL_INITIAL_STATE);
+	fail_on_test(ev.flags & ~(CEC_EVENT_FL_INITIAL_STATE |
+				  CEC_EVENT_FL_STATE_HPD_PRESENT));
 	fail_on_test(ev.ts == 0 || ev.ts == ~0ULL);
 	fail_on_test(ev.event != CEC_EVENT_STATE_CHANGE);
 	fail_on_test(ev.state_change.log_addr_mask == 0xffff);
