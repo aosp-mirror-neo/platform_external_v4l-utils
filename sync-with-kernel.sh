@@ -31,6 +31,9 @@ fi
 # Update translations
 echo "Updating translations"
 ./update_po.sh
+# Update Doxygen
+echo "Updating Doxygen"
+doxygen -u "doc/Doxyfile.in"
 
 cp -a ${KERNEL_DIR}/usr/include/linux/videodev2.h ${TOPSRCDIR}/include/linux
 cp -a ${KERNEL_DIR}/usr/include/linux/fb.h ${TOPSRCDIR}/include/linux
