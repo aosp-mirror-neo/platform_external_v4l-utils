@@ -29,7 +29,7 @@ if [ -z "${KERNEL_DIR}" -o \
 fi
 
 # Update translations
-echo "Updating transations"
+echo "Updating translations"
 ./update_po.sh
 
 cp -a ${KERNEL_DIR}/usr/include/linux/videodev2.h ${TOPSRCDIR}/include/linux
