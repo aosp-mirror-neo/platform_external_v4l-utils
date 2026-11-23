@@ -32,7 +32,12 @@
 #include <math.h>
 #include <stdio.h>
 #include <errno.h>
+
+#if QT_VERSION < 0x060000
 #include <QRegExp>
+#else
+#include <QRegularExpression>
+#endif
 
 bool GeneralTab::m_fullAudioName = false;
 
@@ -2406,9 +2411,24 @@ int GeneralTab::checkMatchAudioDevice(void *md, const char *vid, enum device_typ
 			QStringList devAddr = QString(devname).split(QRegExp("[:,]"));
 			return devAddr.value(1).toInt();
 #else
-			QRegExp rx("[:,]");
-			rx.indexIn(devname);
-			return rx.cap(1).toInt();
+			// Matches "hw:2,0", "plughw:2", "sysdefault:CARD=PCH", "hw:PCH,0"
+			static const QRegularExpression re(QStringLiteral(":(?:CARD=)?([^,]+)"));
+			QRegularExpressionMatch match = re.match(QString::fromUtf8(devname));
+
+			if (!match.hasMatch()) {
+				return -1; // invalid format
+			}
+
+			QString cardToken = match.captured(1);
+			bool ok = false;
+			int cardIndex = cardToken.toInt(&ok);
+
+			if (ok) {
+				return cardIndex; // e.g., "hw:2,0" -> 2
+			}
+
+			// Fallback for named cards (e.g., "hw:PCH,0" or "sysdefault:CARD=PCH")
+			return snd_card_get_index(cardToken.toUtf8().constData());
 #endif
 		}
 	}
