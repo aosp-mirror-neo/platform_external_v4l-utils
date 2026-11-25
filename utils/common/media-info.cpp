@@ -245,6 +245,7 @@ int mi_get_media_fd(int fd)
 
 			if (ioctl(media_fd, MEDIA_IOC_DEVICE_INFO, &mdinfo)) {
 				close(media_fd);
+				media_fd = -1;
 				continue;
 			}
 			break;
@@ -277,6 +278,7 @@ int mi_get_media_bus_info(const char *bus_info)
 			if (ioctl(media_fd, MEDIA_IOC_DEVICE_INFO, &mdinfo) ||
 			    strcmp(mdinfo.bus_info, bus_info)) {
 				close(media_fd);
+				media_fd = -1;
 				continue;
 			}
 			break;
