@@ -296,7 +296,7 @@ static struct send *read_file_pulse_space(struct arguments *args, const char *fn
 			}
 
 			carrier = protocol_carrier(proto);
-			if (f->carrier && f->carrier != carrier)
+			if (f->carrier != UNSET && f->carrier != carrier)
 				fprintf(stderr, _("error: %s:%d: carrier already specified\n"), fname, lineno);
 			else
 				f->carrier = carrier;
@@ -756,7 +756,7 @@ static struct send* convert_keycode(struct keymap *map, const char *keycode)
 				s->len = re->raw_length;
 				memcpy(s->buf, re->raw, s->len * sizeof(int));
 				s->ty = SEND_RAW;
-				s->carrier = keymap_param(map, "carrier", 0);
+				s->carrier = keymap_param(map, "carrier", UNSET);
 				s->next = NULL;
 			}
 		}
@@ -788,7 +788,7 @@ static struct send* convert_keycode(struct keymap *map, const char *keycode)
 				s->len = length;
 				memcpy(s->buf, buf, length * sizeof(int));
 				s->ty = SEND_RAW;
-				s->carrier = keymap_param(map, "carrier", 0);
+				s->carrier = keymap_param(map, "carrier", UNSET);
 				s->next = NULL;
 			} else {
 				fprintf(stderr, _("error: protocol '%s' not supported\n"), proto_str);
