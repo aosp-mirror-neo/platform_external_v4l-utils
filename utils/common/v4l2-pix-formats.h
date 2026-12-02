@@ -202,6 +202,8 @@
 	case V4L2_META_FMT_C3ISP_STATS: return "Amlogic C3 ISP Statistics";
 	case V4L2_META_FMT_MALI_C55_PARAMS: return "ARM Mali-C55 ISP Parameters";
 	case V4L2_META_FMT_MALI_C55_STATS: return "ARM Mali-C55 ISP 3A Statistics";
+	case V4L2_META_FMT_RPPX1_PARAMS: return "Dreamchip RPP-X1 ISP Parameters";
+	case V4L2_META_FMT_RPPX1_STATS: return "Dreamchip RPP-X1 ISP Statistics";
 	case V4L2_PIX_FMT_NV12_8L128: return "NV12 (8x128 Linear)";
 	case V4L2_PIX_FMT_NV12M_8L128: return "NV12M (8x128 Linear)";
 	case V4L2_PIX_FMT_NV12_10BE_8L128: return "10-bit NV12 (8x128 Linear, BE)";

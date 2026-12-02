@@ -96,6 +96,7 @@ ir_keytable_rc_keymaps = files(
     'msi_tvanywhere.toml',
     'mygica_utv3.toml',
     'nebula.toml',
+    'nec_ruwido_z3_rc34.toml',
     'nec_terratec_cinergy_xs.toml',
     'norwood.toml',
     'npgtech.toml',
